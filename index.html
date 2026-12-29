@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17130f">
+<title>MIVI | Cookies & More</title>
+<style>
+:root {
+  --bg:#17130f; --card:#211b16; --cream:#f5ead9;
+  --gold:#c8a477; --muted:#b6a795;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--cream);
+ font-family:Georgia,'Times New Roman',serif;
+}
+header{
+ position:sticky;top:0;z-index:10;
+ background:#17130fee;backdrop-filter:blur(12px);
+ border-bottom:1px solid #ffffff18;
+ padding:17px 6%;display:flex;
+ justify-content:space-between;align-items:center;
+}
+.logo{font-size:29px;letter-spacing:8px;color:var(--gold)}
+nav{display:flex;gap:20px;align-items:center}
+nav a{color:var(--cream);text-decoration:none;font-size:13px}
+button{cursor:pointer;font-family:inherit}
+.hero{
+ min-height:570px;display:grid;place-items:center;text-align:center;
+ padding:75px 20px;
+ background:linear-gradient(#17130f66,#17130fdd),
+ url('https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=1600') center/cover;
+}
+.hero h1{font-size:clamp(55px,12vw,105px);letter-spacing:15px;margin:0}
+.hero p{color:#ead9c3;letter-spacing:3px;font-size:13px}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:11px}
+.btn{
+ display:inline-block;background:var(--gold);color:#17130f;
+ border:0;padding:14px 25px;text-decoration:none;
+ letter-spacing:2px;font-size:12px;margin-top:15px;
+}
+section{padding:75px 6%;max-width:1250px;margin:auto}
+.section-head{text-align:center;margin-bottom:35px}
+.section-head h2{font-size:36px;font-weight:normal;margin:10px}
+.section-head p{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{background:var(--card);border:1px solid #ffffff15;overflow:hidden}
+.card img{width:100%;height:230px;object-fit:cover;display:block}
+.card-body{padding:22px}
+.card h3{font-size:23px;font-weight:normal;margin:0 0 9px}
+.price{color:var(--gold);font-size:19px}
+.note{color:var(--muted);font-size:13px;line-height:1.7}
+.flavours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.flavour{background:var(--card);border:1px solid #ffffff15}
+.flavour img{width:100%;height:145px;object-fit:cover}
+.flavour div{padding:12px}
+.flavour h3{font-size:16px;font-weight:normal;margin:0 0 7px}
+.flavour p{font-size:12px;color:var(--gold);margin:0}
+.builder{background:var(--card);padding:22px;margin-top:25px}
+.builder h3{font-weight:normal}
+.flavour-row{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;border-bottom:1px solid #ffffff15;padding:10px 0;
+ font-family:Arial,sans-serif;font-size:13px;
+}
+.flavour-row input{
+ width:65px;background:#17130f;color:white;
+ border:1px solid #75634f;padding:9px;
+}
+.add-btn,.checkout{
+ background:var(--gold);color:#17130f;border:0;
+ padding:13px 18px;margin-top:18px;width:100%;
+}
+.cart{background:var(--card);padding:22px}
+.cart-line{padding:12px 0;border-bottom:1px solid #ffffff20}
+.cart-total{font-size:23px;color:var(--gold);margin-top:20px}
+footer{text-align:center;padding:35px;color:var(--muted);border-top:1px solid #ffffff18}
+#message{color:var(--gold);font-size:13px;margin-top:12px}
+@media(max-width:650px){
+ nav{gap:11px}nav a{font-size:11px}
+ .grid{grid-template-columns:1fr}
+ .flavours{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .card img{height:220px}
+ header{padding:15px 4%}
+ .logo{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">MIVI</div>
+ <nav>
+  <a href="#boxes">BOXES</a>
+  <a href="#flavours">FLAVOURS</a>
+  <a href="#cart">BAG 🛍</a>
+ </nav>
+</header>
+
+<div class="hero">
+ <div>
+  <p class="eyebrow">THE MIVI COOKIE EXPERIENCE</p>
+  <h1>MIVI</h1>
+  <p>BAKED TO BE REMEMBERED.</p>
+  <a class="btn" href="#boxes">EXPLORE THE MENU</a>
+ </div>
+</div>
+
+<section id="boxes">
+ <div class="section-head">
+  <p class="eyebrow">MADE FOR EVERY MOMENT</p>
+  <h2>Our Signature Boxes</h2>
+  <p>A little box. A lot of happiness.</p>
+ </div>
+ <div class="grid" id="boxGrid"></div>
+</section>
+
+<section id="flavours">
+ <div class="section-head">
+  <p class="eyebrow">FIND YOUR FAVOURITE</p>
+  <h2>The Flavours</h2>
+  <p>Choose your favourites. Mix your happiness.</p>
+ </div>
+ <div class="flavours" id="flavourGrid"></div>
+</section>
+
+<section id="order">
+ <div class="section-head">
+  <p class="eyebrow">YOUR BOX, YOUR WAY</p>
+  <h2>Build Your Box</h2>
+  <p>Choose one box, then select the flavours.</p>
+ </div>
+ <div class="builder">
+  <label for="boxChoice">Choose your box</label>
+  <select id="boxChoice" style="display:block;width:100%;padding:13px;margin-top:10px;background:#17130f;color:white;border:1px solid #75634f"></select>
+  <div id="flavourInputs"></div>
+  <button class="add-btn" onclick="addToCart()">ADD TO BAG</button>
+  <p id="message"></p>
+ </div>
+</section>
+
+<section id="cart">
+ <div class="section-head">
+  <p class="eyebrow">ALMOST YOURS</p>
+  <h2>Your Shopping Bag</h2>
+ </div>
+ <div class="cart">
+  <div id="cartItems">Your bag is waiting for something sweet.</div>
+  <div class="cart-total" id="cartTotal">AED 0</div>
+  <button class="checkout" onclick="checkout()">CONTINUE TO ORDER</button>
+  <p class="note">Online payment and order submission will be enabled after the store connects its official ordering and payment service.</p>
+ </div>
+</section>
+
+<footer>
+ <div class="logo">MIVI</div>
+ <p>Baked to be remembered.</p>
+ <p>© MIVI Cookies</p>
+</footer>
+
+<script>
+const boxes=[
+ {name:"MIVI MINI",count:6,price:65,img:"https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=900"},
+ {name:"MIVI SIGNATURE",count:9,price:95,img:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=900"},
+ {name:"MIVI COLLECTION",count:12,price:125,img:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=900"},
+ {name:"MIVI GRAND",count:18,price:180,img:"https://images.unsplash.com/photo-1548365328-9f547fb0953d?w=900"}
+];
+
+const flavours=[
+ {name:"M&V",extra:0,img:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500"},
+ {name:"VILAX",extra:0,img:"https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500"},
+ {name:"KIND REVEL",extra:1,img:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500"},
+ {name:"MIV BERRY",extra:3,img:"https://images.unsplash.com/photo-1464195244916-405fa0a82545?w=500"},
+ {name:"MIVSTACH",extra:3,img:"https://images.unsplash.com/photo-1511381939415-e440154f1f3e?w=500"},
+ {name:"MIVT BUTTER",extra:3,img:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500"}
+];
+
+let cart=[];
+const money=n=>"AED "+n;
+
+document.getElementById("boxGrid").innerHTML=boxes.map(b=>`
+ <article class="card">
+  <img src="${b.img}" alt="${b.name} cookie box">
+  <div class="card-body">
+   <p class="eyebrow">${b.count} COOKIES · 30G EACH</p>
+   <h3>${b.name}</h3>
+   <p class="price">${money(b.price)}</p>
+   <p class="note">Choose and mix your favourite flavours.</p>
+   <a class="btn" href="#order" onclick="selectBox('${b.name}')">BUILD THIS BOX</a>
+  </div>
+ </article>`).join("");
+
+document.getElementById("flavourGrid").innerHTML=flavours.map(f=>`
+ <article class="flavour">
+  <img src="${f.img}" alt="${f.name}">
+  <div><h3>${f.name}</h3><p>${f.extra===0?"FREE":"+"+f.extra+" AED / COOKIE"}</p></div>
+ </article>`).join("");
+
+document.getElementById("boxChoice").innerHTML=boxes.map(b=>
+ `<option value="${b.name}">${b.name} — ${money(b.price)} (${b.count} cookies)</option>`
+).join("");
+
+function renderInputs(){
+ document.getElementById("flavourInputs").innerHTML=
+ `<h3>Select your flavours</h3><p class="note" id="requiredCount"></p>`+
+ flavours.map((f,i)=>`
+ <label class="flavour-row">
+  <span>${f.name} <small style="color:#c8a477">(+${f.extra} AED each)</small></span>
+  <input type="number" min="0" max="18" value="0" id="f${i}">
+ </label>`).join("");
+ updateRequired();
+}
+function selectedBox(){
+ return boxes.find(b=>b.name===document.getElementById("boxChoice").value);
+}
+function updateRequired(){
+ const b=selectedBox();
+ document.getElementById("requiredCount").textContent=
+ `Select exactly ${b.count} cookies.`;
+}
+function selectBox(name){
+ document.getElementById("boxChoice").value=name;
+ updateRequired();
+}
+document.getElementById("boxChoice").addEventListener("change",updateRequired);
+renderInputs();
+
+function addToCart(){
+ const b=selectedBox();
+ const quantities=flavours.map((f,i)=>Number(document.getElementById("f"+i).value)||0);
+ const total=quantities.reduce((a,v)=>a+v,0);
+ const msg=document.getElementById("message");
+ if(quantities.some(v=>v<0||!Number.isInteger(v))){
+  msg.textContent="Please enter valid whole numbers.";return;
+ }
+ if(total!==b.count){
+  msg.textContent=`Please select exactly ${b.count} cookies. You selected ${total}.`;return;
+ }
+ let extras=quantities.reduce((sum,q,i)=>sum+q*flavours[i].extra,0);
+ let details=quantities.map((q,i)=>q?`${flavours[i].name} × ${q}`:null).filter(Boolean);
+ cart.push({name:b.name,details,price:b.price+extras});
+ msg.textContent="Added to your bag!";
+ quantities.forEach((q,i)=>document.getElementById("f"+i).value=0);
+ renderCart();
+}
+function renderCart(){
+ const area=document.getElementById("cartItems");
+ if(!cart.length){area.textContent="Your bag is waiting for something sweet.";}
+ else{
+  area.innerHTML=cart.map((item,i)=>`
+   <div class="cart-line">
+    <strong>${item.name}</strong>
+    <p class="note">${item.details.join(" · ")}</p>
+    <span>${money(item.price)}</span>
+    <button onclick="removeItem(${i})" style="float:right;background:none;border:0;color:#c8a477">Remove</button>
+   </div>`).join("");
+ }
+ document.getElementById("cartTotal").textContent=
+ money(cart.reduce((sum,item)=>sum+item.price,0));
+}
+function removeItem(i){cart.splice(i,1);renderCart();}
+function checkout(){
+ if(!cart.length){alert("Your bag is empty. Choose a box first.");return;}
+ alert("This is a menu preview. The store must connect its official order and payment system before customers can place real orders.");
+}
+</script>
+</body>
+</html>
