@@ -33,8 +33,8 @@ section{padding:75px 6%;max-width:1250px;margin:auto}
 .price{color:var(--gold);font-size:19px}
 .note{color:var(--muted);font-size:13px;line-height:1.7}
 .flavours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.flavour{background:var(--card);border:1px solid #ffffff15}
-.flavour img{width:100%;height:145px;object-fit:cover}
+.flavour{background:var(--card);border:1px solid #ffffff15;overflow:hidden}
+.flavour img{width:100%;height:160px;object-fit:cover;display:block}
 .flavour div{padding:12px}
 .flavour h3{font-size:16px;font-weight:normal;margin:0 0 7px}
 .flavour p{font-size:12px;color:var(--gold);margin:0}
@@ -135,16 +135,16 @@ const boxes=[
 {name:"MIVI MINI",count:6,price:65,img:"https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=900"},
 {name:"MIVI SIGNATURE",count:9,price:95,img:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=900"},
 {name:"MIVI COLLECTION",count:12,price:125,img:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=900"},
-{name:"MIVI GRAND",count:18,price:180,img:"https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=900"}
+{name:"MIVI GRAND",count:18,price:180,img:"https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=900"}
 ];
 
 const flavours=[
-{name:"M&V",extra:0,img:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500"},
-{name:"VILAX",extra:0,img:"https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500"},
-{name:"KIND REVEL",extra:1,img:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500"},
+{name:"M&V",extra:0,img:"https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=500"},
+{name:"VILAX",extra:0,img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500"},
+{name:"KIND REVEL",extra:1,img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500"},
 {name:"MIV BERRY",extra:3,img:"https://images.unsplash.com/photo-1464195244916-405fa0a82545?w=500"},
-{name:"MIVSTACH",extra:3,img:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500"},
-{name:"MIVT BUTTER",extra:3,img:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500"}
+{name:"MIVSTACH",extra:3,img:"https://images.unsplash.com/photo-1511381939415-e44015466834?w=500"},
+{name:"MIVT BUTTER",extra:3,img:"https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=500"}
 ];
 
 let cart=[];
